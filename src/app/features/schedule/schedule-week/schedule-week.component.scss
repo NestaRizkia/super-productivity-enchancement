@@ -16,6 +16,8 @@
   grid-template-columns: var(--schedule-time-width) repeat(var(--nr-of-days), 1fr);
   grid-template-rows: repeat(var(--schedule-total-rows), var(--schedule-row-height));
 
+  position: relative; // memastikan pseudo-element diposisikan relatif
+
   @include mq(xs, max) {
     grid-template-rows: repeat(
       var(--schedule-total-rows),
@@ -32,14 +34,50 @@
   }
 }
 
+// Garis pemisah per-jam di dalam kolom jam (time gutter)
+.week-grid-container::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--schedule-time-width);
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  // 1px line di setiap batas jam
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--schedule-row-height) * var(--schedule-fr) - 1px),
+    var(--grid-color) calc(var(--schedule-row-height) * var(--schedule-fr) - 1px),
+    var(--grid-color) calc(var(--schedule-row-height) * var(--schedule-fr))
+  );
+}
+
+// Sesuaikan pola untuk tinggi baris mobile
+@include mq(xs, max) {
+  .week-grid-container::before {
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--schedule-row-height-mobile) * var(--schedule-fr) - 1px),
+      var(--grid-color) calc(var(--schedule-row-height-mobile) * var(--schedule-fr) - 1px),
+      var(--grid-color) calc(var(--schedule-row-height-mobile) * var(--schedule-fr))
+    );
+  }
+}
+
 .time {
+  position: relative;
+  top: 2px;
+  z-index: 1;
+  white-space: nowrap;
+  line-height: 0.8;
   grid-column: 1;
   align-self: end;
   font-size: 80%;
-  position: relative;
   color: var(--text-color-muted);
   padding-right: 6px;
-  line-height: 1.2;
   text-align: right;
 }
 
@@ -177,13 +215,10 @@
   }
 }
 
-.work-end {
-  > div {
-    bottom: auto;
-    top: 100%;
-    margin-bottom: 0;
-    margin-top: -16px;
-  }
+.work-start > div {
+  left: auto;
+  right: 0;
+  text-align: right;
 }
 
 // prevent moving out the way
@@ -202,4 +237,9 @@ schedule-event.cdk-drag-dragging + schedule-event {
 
 .cdk-drag-animating {
   transition: none !important;
+}
+
+// Nonaktifkan divider tepi kanan (bukan yang diinginkan)
+.time-gutter-divider {
+  display: none !important;
 }

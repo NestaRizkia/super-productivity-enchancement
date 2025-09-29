@@ -6,10 +6,11 @@
   flex-direction: column;
   min-width: 260px;
   width: 260px;
-  // there needs to be enough space for the fab buttons
-
   padding-bottom: 96px;
   margin-bottom: 32px;
+  background: var(--bg-panel, var(--mat-card-background));
+  border: 1px solid var(--separator, rgba(255, 255, 255, 0.08));
+  border-radius: 12px;
 
   @include mq(xs, max) {
     width: auto;
@@ -19,28 +20,37 @@
 }
 
 :host header {
-  margin-top: 16px;
-  margin-right: -4px;
-  margin-left: -4px;
-  border-radius: 8px;
-  //position: sticky;
-  //top: -2px;
-  //&.is-stuck {
-  //  background: white;
-  //  box-shadow: var(--whiteframe-shadow-2dp);
-  //  z-index: 10;
-  //}
+  margin-top: 0;
+  margin-right: 0;
+  margin-left: 0;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  padding: 8px 12px;
+  background: var(--bg-2, rgba(255, 255, 255, 0.04));
 }
 
 .day-title {
   font-size: 22px;
   text-align: center;
-  font-weight: bold;
+  font-weight: 700;
   vertical-align: middle;
-  padding-top: 8px;
+  padding-top: 4px;
 
   .date {
     font-size: 12px;
+    opacity: 0.85;
+  }
+
+  .today-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--color-accent, #3f51b5);
+    color: var(--text-on-accent, #fff);
+    vertical-align: middle;
   }
 }
 
@@ -48,9 +58,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 8px 0;
+  gap: 8px;
+  padding: 8px 0 0;
   border-radius: 4px;
-  font-size: 18px;
+  font-size: 16px;
 
   mat-icon:last-of-type {
     margin-left: 8px;
@@ -65,11 +76,10 @@
 }
 
 .progress-container {
-  margin: 0 auto;
+  margin: 8px auto 8px;
   width: 95%;
   height: 4px;
   position: relative;
-  margin-bottom: 8px;
 }
 
 .day-estimate {
@@ -86,21 +96,24 @@
 
 .normal-tasks,
 .scheduled {
-  margin-top: 4px;
+  margin-top: 8px;
   display: flex;
   flex-direction: column;
+  padding: 8px 12px 0;
+}
+
+.normal-tasks {
+  border-top: 1px dashed var(--separator, rgba(255, 255, 255, 0.08));
 }
 
 .scheduled {
   flex-grow: 1;
-  /* Additional styles if needed */
-  margin-top: 16px;
+  margin-top: 12px;
+  border-top: 1px dashed var(--separator, rgba(255, 255, 255, 0.08));
 
-  @include mq(xs, max) {
-    &.no-items {
-      display: none;
-    }
-  }
+  // @include mq(xs, max) {
+
+  // }
 }
 
 .normal-tasks-items,
@@ -180,4 +193,13 @@
   font-style: italic;
   line-height: var(--planner-item-height);
   height: 0;
+}
+
+:host.is-today {
+  border-color: var(--color-accent, #3f51b5);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent, #3f51b5) 35%, transparent);
+
+  header {
+    background: color-mix(in srgb, var(--color-accent, #3f51b5) 12%, transparent);
+  }
 }

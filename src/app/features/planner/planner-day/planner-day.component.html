@@ -5,9 +5,10 @@
     }
     {{ day.dayDate | date: 'EEE' }}
     <span class="date">{{ day.dayDate | shortDate2 }}</span>
+    @if (day.isToday) {
+      <span class="today-badge">Today</span>
+    }
   </div>
-  <!--<div class="day-estimate">{{ day.timeEstimate |roundDuration|msToString }}</div>-->
-
   <div class="day-counts">
     <span>{{ day.timeEstimate | roundDuration | msToString }}</span>
     @if (day.availableHours !== undefined) {
@@ -15,17 +16,14 @@
         >/ {{ day.availableHours | roundDuration | msToString }}</span
       >
     }
-
     @if (day.itemsTotal > 5) {
       <mat-icon inline="true">task_alt</mat-icon>
       <span>{{ day.itemsTotal }}</span>
     }
   </div>
-
   @if (day.progressPercentage !== undefined) {
     <div class="progress-container">
       <progress-bar
-        [progress]="day.progressPercentage"
         [cssClass]="getProgressBarClass(day.progressPercentage)"
       ></progress-bar>
     </div>

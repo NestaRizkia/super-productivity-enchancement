@@ -19,13 +19,41 @@
   }
 }
 
+:host .weekday-header {
+  background: var(--bg-2, rgba(255, 255, 255, 0.04));
+  color: var(--text-color);
+}
+
+// .month-day-cell {
+//   background: var(--bg-panel, var(--mat-card-background));
+//   color: var(--on-bg, var(--mat-app-text-color));
+// }
+
+// .month-day-header {
+//   border-bottom: 1px solid var(--separator, rgba(255, 255, 255, 0.08));
+//   font-weight: 600;
+// }
+
+// .month-day-events {
+//   gap: 4px;
+// }
+
+// .month-event {
+//   background: color-mix(in srgb, var(--color-accent, #3f51b5) 12%, transparent);
+//   color: var(--on-bg, var(--mat-app-text-color));
+//   border-left: 3px solid var(--color-accent, #3f51b5);
+//   border-radius: 6px;
+//   padding: 2px 6px;
+//   line-height: 1.2;
+// }
+
 .weekday-header {
   text-align: center;
   font-weight: 600;
   padding: 6px;
-  background: var(--bg);
+  background: var(--bg-lighter);
   color: var(--text-color);
-  border: 1px solid var(--grid-color);
+  border: 1px solid var(--separator-color, var(--grid-color));
   grid-row: 1;
 
   @include mq(xs, max) {
@@ -57,8 +85,8 @@
 }
 
 .month-day-cell {
-  background: var(--bg);
-  border: 1px solid var(--grid-color);
+  background: var(--bg-panel, var(--bg));
+  border: 1px solid var(--separator-color, var(--grid-color));
   display: flex;
   flex-direction: column;
   min-height: 80px;
@@ -144,7 +172,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--grid-color);
+  border-bottom: 1px solid var(--separator-color, var(--grid-color));
+  font-weight: 600;
 
   @include mq(xs, max) {
     padding: 4px;
@@ -162,6 +191,7 @@
 
 .month-day-events {
   flex: 1;
+  gap: 4px;
   padding: 4px;
   overflow-y: auto;
   overflow-x: hidden;
@@ -249,6 +279,8 @@
     overflow: hidden;
     white-space: nowrap;
     box-sizing: border-box;
+    background: mat-css-vars.mat-css-color-primary($opacity: 0.12);
+    border-left: 3px solid mat-css-vars.mat-css-color-primary();
 
     @include mq(xs, max) {
       font-size: 10px;

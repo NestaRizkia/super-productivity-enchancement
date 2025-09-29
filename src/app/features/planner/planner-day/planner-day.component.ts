@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostBinding,
+  inject,
+  Input,
+} from '@angular/core';
 import { T } from '../../../t.const';
 import { PlannerDay, ScheduleItem, ScheduleItemType } from '../planner.model';
 import { CdkDrag, CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
@@ -64,6 +70,11 @@ export class PlannerDayComponent {
 
   protected readonly T = T;
   protected readonly SCHEDULE_ITEM_TYPE = ScheduleItemType;
+
+  @HostBinding('class.is-today')
+  get isTodayHost(): boolean {
+    return !!this.day?.isToday;
+  }
 
   getProgressBarClass(percentage: number | undefined): string {
     if (!percentage) return 'bg-success';
